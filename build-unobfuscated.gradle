@@ -72,7 +72,6 @@ dependencies {
     // To change the versions see the gradle.properties file
     minecraft "com.mojang:minecraft:${property('minecraft_version')}"
     implementation "net.fabricmc:fabric-loader:${property('loader_version')}"
-    embed implementation("me.lucko:fabric-permissions-api:${property('fabric_permissions_api_version')}")
 
     // fabric api
     implementation "net.fabricmc.fabric-api:fabric-api:${property('fabric_version')}"

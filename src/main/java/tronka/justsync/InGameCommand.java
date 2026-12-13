@@ -11,7 +11,6 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.arguments.StringArgumentType;
-import me.lucko.fabric.api.permissions.v0.Permissions;
 import net.dv8tion.jda.api.entities.Member;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.ChatFormatting;
@@ -53,15 +52,8 @@ public class InGameCommand {
                 .then(
                         Commands.argument("player", GameProfileArgument.gameProfile())
                                 .requires(
-                                        Permissions.require(
-                                                "justsync.get",
-                                                CompatUtil.getPermissionLevel(
-                                                        CompatUtil.PermissionLevel.ADMINS)))
-                                .requires(
-                                        Permissions.require(
-                                                "justsync.get",
-                                                CompatUtil.getPermissionLevel(
-                                                        CompatUtil.PermissionLevel.ADMINS)))
+                                        CompatUtil.requirePermission(
+                                                "justsync.get", CompatUtil.PermissionLevel.ADMINS))
                                 .executes(this::getLinkInfo));
     }
 
@@ -138,9 +130,8 @@ public class InGameCommand {
     private LiteralArgumentBuilder<CommandSourceStack> reloadSubcommand() {
         return Commands.literal("reload")
                 .requires(
-                        Permissions.require(
-                                "justsync.reload",
-                                CompatUtil.getPermissionLevel(CompatUtil.PermissionLevel.OWNERS)))
+                        CompatUtil.requirePermission(
+                                "justsync.reload", CompatUtil.PermissionLevel.OWNERS))
                 .executes(this::reloadConfigs);
     }
 
@@ -153,15 +144,14 @@ public class InGameCommand {
 
     private LiteralArgumentBuilder<CommandSourceStack> unlinkSubcommand() {
         return Commands.literal("unlink")
-                .requires(Permissions.require("justsync.unlink", true))
+                .requires(CompatUtil.requirePermission("justsync.unlink", true))
                 .executes(this::unlinkSelf)
                 .then(
                         Commands.argument("player", GameProfileArgument.gameProfile())
                                 .requires(
-                                        Permissions.require(
+                                        CompatUtil.requirePermission(
                                                 "justsync.unlink.other",
-                                                CompatUtil.getPermissionLevel(
-                                                        CompatUtil.PermissionLevel.ADMINS)))
+                                                CompatUtil.PermissionLevel.ADMINS))
                                 .executes(this::unlinkSpecifiedPlayer));
     }
 
@@ -197,7 +187,7 @@ public class InGameCommand {
 
     private LiteralArgumentBuilder<CommandSourceStack> discordMessageSubCommand() {
         return Commands.literal("sendMsg")
-                .requires(Permissions.require("justsync.sendmsg", CompatUtil.getPermissionLevel(CompatUtil.PermissionLevel.ADMINS)))
+                .requires(CompatUtil.requirePermission("justsync.sendmsg", CompatUtil.PermissionLevel.ADMINS))
                 .then(Commands.argument("message", StringArgumentType.greedyString())
                 .executes(this::sendDiscordMessage));
     }
