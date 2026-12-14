@@ -2,7 +2,7 @@ package de.tronka.justsync.platform.neoforge;
 
 //? neoforge {
 
-import de.tronka.justsync.JustSyncApplication;
+/*import de.tronka.justsync.JustSyncApplication;
 import de.tronka.justsync.compat.permission.JustSyncPermission;
 import de.tronka.justsync.events.CoreEvents;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -49,4 +49,4 @@ public class NeoforgeEntrypoint {
         }
     }
 }
-//?}
+*///?}

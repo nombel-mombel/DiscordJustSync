@@ -2,7 +2,7 @@ package de.tronka.justsync.platform.fabric;
 
 //? fabric {
 
-/*import de.tronka.justsync.compat.permission.JustSyncPermission;
+import de.tronka.justsync.compat.permission.JustSyncPermission;
 import de.tronka.justsync.platform.Platform;
 import me.lucko.fabric.api.permissions.v0.Permissions;
 import net.fabricmc.loader.api.FabricLoader;
@@ -41,4 +41,4 @@ public class FabricPlatform implements Platform {
         return Permissions.check(source, permission.permissionId, permission.defaultLevel.getLevel());
     }
 }
-*///?}
+//?}

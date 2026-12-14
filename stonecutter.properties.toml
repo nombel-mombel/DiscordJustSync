@@ -19,6 +19,7 @@ deps.webhooks = "0.8.4"
 deps.toml4j = "51ef9d6"
 deps.luckperms-api = "5.4"
 deps.floodgate-api = "2.2.4-SNAPSHOT"
+deps.lastMcVersion = "26.2"
 [[mod.pom.developers]]
 id = "authorname"
 name = "AuthorName"
@@ -74,6 +75,6 @@ deps.neoforge = "21.11.45"
 deps.placeholder-api = "2.9.0+1.21.11+neoforge"
 
 [neoforge."26.1"]
-deps.minecraft = "26.1.2"
-deps.neoforge = "26.1.2.29-beta"
+deps.minecraft = "26.1"
+deps.neoforge = "26.1.0.19-beta"
 deps.placeholder-api = "3.0.0+26.1+neoforge"

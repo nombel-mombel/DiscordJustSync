@@ -2,7 +2,7 @@ package de.tronka.justsync.platform.neoforge;
 
 //? neoforge {
 
-import de.tronka.justsync.compat.permission.JustSyncPermission;
+/*import de.tronka.justsync.compat.permission.JustSyncPermission;
 import de.tronka.justsync.platform.Platform;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.permissions.Permission.HasCommandLevel;
@@ -33,7 +33,7 @@ public class NeoforgePlatform implements Platform {
 
 	@Override
 	public boolean isDevelopmentEnvironment() {
-		return !FMLLoader/*? if > 1.21.7 {*/.getCurrent()/*?}*/.isProduction();
+		return !FMLLoader/^? if > 1.21.7 {^/.getCurrent()/^?}^/.isProduction();
 	}
 
     @Override
@@ -49,4 +49,4 @@ public class NeoforgePlatform implements Platform {
         return source.permissions().hasPermission(new HasCommandLevel(permission.defaultLevel.getLevel()));
     }
 }
-//?}
+*///?}

@@ -8,6 +8,7 @@ import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.artifacts.dsl.RepositoryHandler
 import org.gradle.api.artifacts.repositories.MavenArtifactRepository
+import org.gradle.api.artifacts.transform.InputArtifact
 import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.plugins.JavaPluginExtension
 import org.gradle.api.provider.Property
@@ -103,6 +104,8 @@ abstract class ModPlatformPlugin @Inject constructor() : Plugin<Project> {
 
 		configureModPublishing(ctx)
 
+        registerRunProd(ctx)
+
 		if (envTrue("PUB_MAVEN_ENABLE")) {
 			configureMavenPublishing(ctx)
 		}
@@ -182,4 +185,23 @@ abstract class ModPlatformPlugin @Inject constructor() : Plugin<Project> {
 			group = "build"
 		}
 	}
+
+    private fun Project.registerRunProd(ctx: Context) {
+        val a = tasks.register<Copy>("collectArtifact") {
+            from(tasks.named(ctx.extension.jarTask.get()))
+            val version = providers.gradleProperty("version").orElse(ctx.stonecutter.current.version).get()
+            into(project.file("runProd/${version}/mods"))
+            dependsOn("build")
+        }
+        tasks.register("hi") {
+            dependsOn(a)
+            group = "build"
+            val version = providers.gradleProperty("version").orElse(ctx.stonecutter.current.version).get()
+            val folder = "runProd/${version}/"
+            val eulaFile = project.file(folder + "eula.txt")
+            eulaFile.parentFile.mkdirs()
+            eulaFile.writeText("eula=true")
+//            ctx.extension.dependencies.required.map { it. }
+        }
+    }
 }

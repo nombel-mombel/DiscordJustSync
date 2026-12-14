@@ -1,9 +1,9 @@
 package de.tronka.justsync.compat.permission;
 
 //? neoforge {
-import net.neoforged.neoforge.server.permission.nodes.PermissionNode;
+/*import net.neoforged.neoforge.server.permission.nodes.PermissionNode;
 import net.neoforged.neoforge.server.permission.nodes.PermissionTypes;
-//? }
+*///? }
 
 public enum JustSyncPermission {
     GET("get", PermissionLevel.ADMINS),
@@ -19,14 +19,14 @@ public enum JustSyncPermission {
         this.defaultLevel = defaultLevel;
         this.permissionId = PERMISSION_PREFIX + "." + name;
         //? neoforge {
-        this.node = new PermissionNode<>("justsync",
+        /*this.node = new PermissionNode<>("justsync",
             name,
             PermissionTypes.BOOLEAN,
             (player, uuid, contexts) -> false);
-        //? }
+        *///? }
     }
 
     //? neoforge {
-    public final PermissionNode<Boolean> node;
-    //? }
+    /*public final PermissionNode<Boolean> node;
+    *///? }
 }

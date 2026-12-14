@@ -2,7 +2,7 @@ package de.tronka.justsync.platform.fabric;
 
 //? fabric {
 
-/*import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.CommandDispatcher;
 import de.tronka.justsync.JustSyncApplication;
 import de.tronka.justsync.events.CoreEvents;
 import dev.kikugie.fletching_table.annotation.fabric.Entrypoint;
@@ -30,4 +30,4 @@ public class FabricEntrypoint implements ModInitializer {
         CoreEvents.REGISTER_COMMAND.invoke(dispatcher);
     }
 }
-*///?}
+//?}

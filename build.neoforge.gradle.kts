@@ -14,10 +14,6 @@ tasks.shadowJar {
     configurations = listOf(embed)
 }
 
-//tasks.jar {
-//    dependsOn(tasks.shadowJar)
-//}
-
 stonecutter {
 	val (version, loader) = current.project.split('-', limit = 2)
 	properties.tags(version, loader)
@@ -30,20 +26,24 @@ stonecutter {
 
 platform {
 	loader = "neoforge"
+    jarTask = tasks.shadowJar.name
 	dependencies {
-		required("minecraft") {
-			forgeLikeVersionRange = prop("deps.minecraft")
-		}
-		required("neoforge") {
-			forgeLikeVersionRange.set("[1,)")
-		}
-	}
+        required("minecraft") {
+            forgeLikeVersionRange = "[${prop("deps.minecraft")},${prop("deps.lastMcVersion")}]"
+        }
+        required("neoforge") {
+            forgeLikeVersionRange.set("[1,)")
+        }
+    }
 }
 
 neoForge {
 	version = prop("deps.neoforge")
-	accessTransformers.from(rootProject.file("src/main/resources/aw/${stonecutter.current.version}.cfg"))
-	validateAccessTransformers = true
+    val awCfg = rootProject.file("src/main/resources/aw/${stonecutter.current.version}.cfg")
+    if (awCfg.exists()) {
+	    accessTransformers.from(awCfg)
+	    validateAccessTransformers = true
+    }
 
 	if (hasProperty("deps.parchment")) parchment {
 		val (mc, ver) = prop("deps.parchment").split(':')

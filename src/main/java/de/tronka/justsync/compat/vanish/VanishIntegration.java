@@ -1,5 +1,6 @@
 package de.tronka.justsync.compat.vanish;
 
+import de.tronka.justsync.events.ChatEvents;
 import net.minecraft.server.level.ServerPlayer;
 import de.tronka.justsync.JustSyncApplication;
 import de.tronka.justsync.config.Config;
@@ -14,7 +15,7 @@ public class VanishIntegration {
 
     public VanishIntegration(JustSyncApplication integration) {
         //? fabric {
-        /*if (integration.getPlatform().isModLoaded("melius-vanish")) {
+        if (integration.getPlatform().isModLoaded("melius-vanish")) {
             provider = new MeliusVanishProvider();
         } else {
             return;
@@ -26,7 +27,7 @@ public class VanishIntegration {
         CoreEvents.PLAYER_DISCONNECT.addFilter(this::filterJoinLeave);
         CoreEvents.PLAYER_TIMEOUT.addFilter(this::filterJoinLeave);
         ChatEvents.MINECRAFT_TO_DISCORD_CHAT_MESSAGE.addFilter(this::filterVanishChat);
-        *///? }
+        //? }
     }
 
     private void onVanishChanged(ServerPlayer player, boolean isVanished) {

@@ -22,9 +22,11 @@ stonecutter {
 		fun match(version: String, vararg loaders: String) =
 			loaders.forEach { version("$version-$it", version).buildscript = getBuildscript(it, version) }
 
-		match("26.1", "fabric", "neoforge")
-//		match("1.21.7", "fabric", "neoforge")
-		match("1.21.4", "fabric")
+        match("1.21.4", "fabric")
+        match("1.21.6", "fabric")
+        match("1.21.9", "fabric")
+        match("1.21.11", "fabric", "neoforge")
+        match("26.1", "fabric", "neoforge")
 
 		vcsVersion = "26.1-fabric"
 	}

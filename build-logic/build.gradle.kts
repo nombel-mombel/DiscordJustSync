@@ -9,6 +9,11 @@ gradlePlugin {
 			id = "mod-platform"
 			implementationClass = "ModPlatformPlugin"
 		}
+
+        register("prodRun") {
+            id = "prod-run"
+            implementationClass = "ProductionTestRun"
+        }
 	}
 }
 

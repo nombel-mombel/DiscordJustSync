@@ -36,9 +36,10 @@ stonecutter {
 
 platform {
 	loader = "fabric-m"
+    jarTask = tasks.shadowJar.name
 	dependencies {
 		required("minecraft") {
-			fabricLikeVersionRange = prop("deps.minecraft")
+//            fabricLikeVersionRange = "${prop("deps.minecraft")}-${prop("deps.lastMcVersion")}"
 		}
 		required("fabric-api") {
 			slug("fabric-api")
@@ -54,7 +55,10 @@ platform {
 }
 
 loom {
-	accessWidenerPath = rootProject.file("src/main/resources/aw/${stonecutter.current.version}.accesswidener")
+    val awCfg = rootProject.file("src/main/resources/aw/${stonecutter.current.version}.accesswidener")
+    if (awCfg.exists()) {
+        accessWidenerPath = awCfg
+    }
 	runs.named("client") {
 		client()
 		ideConfigGenerated(true)
