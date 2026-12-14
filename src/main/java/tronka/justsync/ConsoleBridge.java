@@ -151,15 +151,7 @@ public class ConsoleBridge extends ListenerAdapter {
                 event.getChannel().sendMessage(feedback).queue();
             });
             String inGameCommand = command.inGameAction.replace("%args%", commandArgs);
-            try {
-                this.integration.getServer().getCommands().getDispatcher().execute(inGameCommand, commandSender);
-            } catch (CommandSyntaxException e) {
-                String messageToSend = "Error executing command: %s".formatted(e.getMessage());
-                if (messageToSend.length() > 2000) {
-                    messageToSend = messageToSend.substring(0, 2000);
-                }
-                event.getChannel().sendMessage(messageToSend).queue();
-            }
+            this.integration.getServer().getCommands().performPrefixedCommand(commandSender, inGameCommand);
         } else {
             event.getChannel().sendMessage("Unknown command: \"%s\", use %shelp for a list of commands"
                 .formatted(commandName, this.integration.getConfig().commands.commandPrefix)).queue();
