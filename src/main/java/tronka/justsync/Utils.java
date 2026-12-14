@@ -111,10 +111,10 @@ public final class Utils {
             return JustSyncApplication.getInstance().getFloodgateIntegration().getUsername(uuid);
         }
         //? if >= 26.3 {
-        /*com.mojang.authlib.services.ProfileResult 
-        *///?} else {
-        com.mojang.authlib.yggdrasil.ProfileResult
-        //?}
+        com.mojang.authlib.services.ProfileResult 
+        //?} else {
+        /*com.mojang.authlib.yggdrasil.ProfileResult
+        *///?}
             result =
                 JustSyncApplication.getInstance()
                         .getServer()

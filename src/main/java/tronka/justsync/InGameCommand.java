@@ -19,7 +19,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.GameProfileArgument;
 //? if >= 26.4
-/*import net.minecraft.commands.arguments.StringArgument;*/
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import tronka.justsync.events.ChatEvents;
@@ -191,10 +191,10 @@ public class InGameCommand {
         return Commands.literal("sendMsg")
                 .requires(CompatUtil.requirePermission("justsync.sendmsg", CompatUtil.PermissionLevel.ADMINS))
                 //? if >= 26.4 {
-                /*.then(Commands.argument("message", StringArgument.greedyString())
-                *///?} else {
-                .then(Commands.argument("message", StringArgumentType.greedyString())
-                //?}
+                .then(Commands.argument("message", StringArgument.greedyString())
+                //?} else {
+                /*.then(Commands.argument("message", StringArgumentType.greedyString())
+                *///?}
                 .executes(this::sendDiscordMessage));
     }
 

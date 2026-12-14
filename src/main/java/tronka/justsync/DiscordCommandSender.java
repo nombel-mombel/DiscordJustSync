@@ -26,11 +26,11 @@ public class DiscordCommandSender extends CommandSourceStack {
                 /*4,
                 *///?}
                  //? if < 26.3
-                "Discord-JustSync",
+                /*"Discord-JustSync",*/
                 Component.nullToEmpty("Discord-JustSync"),
                 server
                  //? if < 26.3
-                ,null
+                /*,null*/
                 );
         this.feedbackConsumer = feedback;
         this.sender = sender;
